@@ -1,0 +1,37 @@
+{
+  "name": "blj-business-manager-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.34",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.96.0",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

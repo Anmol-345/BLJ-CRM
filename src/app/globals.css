@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-primary-purple: #8975D5;
+  --color-secondary-lavender: #B8A8F0;
+  --color-primary-10: #1E0060;
+  --color-primary-30: #4B3693;
+  --color-primary-40: #634FAC;
+  --color-primary-90: #E7DEFF;
+  --color-primary-95: #F5EEFF;
+
+  --color-success: #37B78A;
+  --color-success-tint: #E6F8F1;
+  --color-success-ink: #005139;
+
+  --color-warning: #F0A65B;
+  --color-warning-tint: #FFF3E6;
+  --color-warning-ink: #6A3B00;
+
+  --color-danger: #E87986;
+  --color-danger-tint: #FFECEF;
+  --color-danger-ink: #7F2736;
+
+  --color-light-primary: #634FAC;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #F5EEFF;
+  --color-light-on-primary-container: #341C7B;
+  --color-light-surface: #F8F8FC;
+  --color-light-card-surface: #FFFFFF;
+  --color-light-surface-container: #F1EFF8;
+  --color-light-on-surface: #1C1A25;
+  --color-light-on-surface-variant: #605C69;
+  --color-light-border: #EEEAF5;
+  --color-light-outline: #938E9D;
+
+  --color-dark-primary: #B8A8F0;
+  --color-dark-on-primary: #1E0060;
+  --color-dark-primary-container: #341C7B;
+  --color-dark-on-primary-container: #E7DEFF;
+  --color-dark-surface: #121118;
+  --color-dark-card-surface: #1A1824;
+  --color-dark-surface-container: #22202E;
+  --color-dark-on-surface: #F2EFFA;
+  --color-dark-on-surface-variant: #B4AFC4;
+  --color-dark-border: #2E2B3E;
+  --color-dark-outline: #797583;
+
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F8F8FC;
+    color: #1C1A25;
+    font-family: var(--font-inter), "Inter", sans-serif;
+    overflow-x: clip;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #121118;
+    color: #F2EFFA;
+  }
+}
+
+.saas-shadow {
+  box-shadow: 0 4px 20px -4px rgba(137, 117, 213, 0.08);
+}
+
+.dark .saas-shadow {
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.35);
+}
+
+.cta-glow {
+  box-shadow: 0 8px 20px -4px rgba(99, 79, 172, 0.32);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
