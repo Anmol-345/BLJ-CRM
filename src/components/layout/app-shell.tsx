@@ -5,10 +5,18 @@ import { Sidebar } from "./sidebar";
 import { Header } from "./header";
 import { MobileHeader, MobileNavDrawer } from "./mobile-header";
 import { BottomNavigation } from "./bottom-navigation";
+import { useBusinessStore } from "@/stores/transaction-store";
 import { useUiStore } from "@/stores/ui-store";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const themeMode = useUiStore((s) => s.themeMode);
+  const hydrateUi = useUiStore((s) => s.hydrateFromStorage);
+  const hydrateBusiness = useBusinessStore((s) => s.hydrateFromStorage);
+
+  useEffect(() => {
+    hydrateUi();
+    void hydrateBusiness();
+  }, [hydrateUi, hydrateBusiness]);
 
   useEffect(() => {
     const root = document.documentElement;

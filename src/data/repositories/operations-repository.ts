@@ -3,6 +3,7 @@ import {
   buildInitialStaff,
   INITIAL_STORE_OPERATIONS,
 } from "@/data/mock/staff";
+import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import type { ManualBillSummary } from "@/models/manual-bill";
 import type {
   AttendanceStatus,
@@ -16,15 +17,47 @@ export interface OperationsRepository {
   getManualBills(): Promise<ManualBillSummary[]>;
   cycleStaffAttendance(id: string): Promise<StaffMember[]>;
   markManualBillUploaded(id: string): Promise<ManualBillSummary[]>;
+  reset(): Promise<{
+    staff: StaffMember[];
+    manualBills: ManualBillSummary[];
+  }>;
 }
 
 export class MockOperationsRepository implements OperationsRepository {
-  private staff: StaffMember[] = buildInitialStaff();
-  private manualBills: ManualBillSummary[] = buildInitialManualBills();
+  private staffFallback: StaffMember[] = buildInitialStaff();
+  private billsFallback: ManualBillSummary[] = buildInitialManualBills();
   private storeInfo: StoreOperationsInfo = { ...INITIAL_STORE_OPERATIONS };
 
+  private loadStaff(): StaffMember[] {
+    const stored = readStorage<StaffMember[]>(STORAGE_KEYS.staff);
+    if (stored && Array.isArray(stored) && stored.length > 0) {
+      this.staffFallback = stored;
+      return stored;
+    }
+    return this.staffFallback;
+  }
+
+  private saveStaff(staff: StaffMember[]): void {
+    this.staffFallback = staff;
+    writeStorage(STORAGE_KEYS.staff, staff);
+  }
+
+  private loadBills(): ManualBillSummary[] {
+    const stored = readStorage<ManualBillSummary[]>(STORAGE_KEYS.manualBills);
+    if (stored && Array.isArray(stored) && stored.length > 0) {
+      this.billsFallback = stored;
+      return stored;
+    }
+    return this.billsFallback;
+  }
+
+  private saveBills(bills: ManualBillSummary[]): void {
+    this.billsFallback = bills;
+    writeStorage(STORAGE_KEYS.manualBills, bills);
+  }
+
   async getStaff(): Promise<StaffMember[]> {
-    return [...this.staff];
+    return [...this.loadStaff()];
   }
 
   async getStoreInfo(): Promise<StoreOperationsInfo> {
@@ -32,11 +65,11 @@ export class MockOperationsRepository implements OperationsRepository {
   }
 
   async getManualBills(): Promise<ManualBillSummary[]> {
-    return [...this.manualBills];
+    return [...this.loadBills()];
   }
 
   async cycleStaffAttendance(id: string): Promise<StaffMember[]> {
-    this.staff = this.staff.map((m) => {
+    const nextStaff = this.loadStaff().map((m) => {
       if (m.id !== id) return m;
       const next: AttendanceStatus =
         m.attendance === "Present"
@@ -56,11 +89,12 @@ export class MockOperationsRepository implements OperationsRepository {
               : "No Check-in",
       };
     });
-    return [...this.staff];
+    this.saveStaff(nextStaff);
+    return [...nextStaff];
   }
 
   async markManualBillUploaded(id: string): Promise<ManualBillSummary[]> {
-    this.manualBills = this.manualBills.map((b) =>
+    const nextBills = this.loadBills().map((b) =>
       b.id === id
         ? {
             ...b,
@@ -70,7 +104,19 @@ export class MockOperationsRepository implements OperationsRepository {
           }
         : b
     );
-    return [...this.manualBills];
+    this.saveBills(nextBills);
+    return [...nextBills];
+  }
+
+  async reset(): Promise<{
+    staff: StaffMember[];
+    manualBills: ManualBillSummary[];
+  }> {
+    const staff = buildInitialStaff();
+    const manualBills = buildInitialManualBills();
+    this.saveStaff(staff);
+    this.saveBills(manualBills);
+    return { staff, manualBills };
   }
 }
 

@@ -1,5 +1,6 @@
 import { buildInitialDailyRecords } from "@/data/mock/daily-records";
 import { calculateDenominationTotal } from "@/lib/calculations/financial";
+import { readStorage, STORAGE_KEYS, writeStorage } from "@/lib/storage";
 import type { DailyRecord } from "@/models/daily-record";
 
 export interface DailyRepository {
@@ -12,20 +13,33 @@ export interface DailyRepository {
   ): Promise<DailyRecord>;
   closeDay(date: string): Promise<DailyRecord>;
   markVerified(date: string): Promise<DailyRecord>;
+  reset(): Promise<DailyRecord[]>;
 }
 
 export class MockDailyRepository implements DailyRepository {
-  private records: DailyRecord[] = buildInitialDailyRecords();
+  private memoryFallback: DailyRecord[] = buildInitialDailyRecords();
+
+  private load(): DailyRecord[] {
+    const stored = readStorage<DailyRecord[]>(STORAGE_KEYS.dailyRecords);
+    if (stored && Array.isArray(stored) && stored.length > 0) {
+      this.memoryFallback = stored;
+      return stored;
+    }
+    return this.memoryFallback;
+  }
+
+  private save(records: DailyRecord[]): void {
+    this.memoryFallback = records;
+    writeStorage(STORAGE_KEYS.dailyRecords, records);
+  }
 
   async getAllRecords(): Promise<DailyRecord[]> {
-    return [...this.records];
+    return [...this.load()];
   }
 
   async getRecordByDate(date: string): Promise<DailyRecord> {
-    return (
-      this.records.find((r) => r.date === date) ??
-      this.records[this.records.length - 1]
-    );
+    const records = this.load();
+    return records.find((r) => r.date === date) ?? records[records.length - 1];
   }
 
   async updateDenomination(
@@ -34,7 +48,7 @@ export class MockDailyRepository implements DailyRepository {
     quantity: number
   ): Promise<DailyRecord> {
     const safeQty = Math.max(0, quantity);
-    this.records = this.records.map((rec) => {
+    const updated = this.load().map((rec) => {
       if (rec.date !== date) return rec;
       const denominations = rec.denominations.map((d) =>
         d.value === denominationValue ? { ...d, quantity: safeQty } : d
@@ -45,23 +59,34 @@ export class MockDailyRepository implements DailyRepository {
       );
       return { ...rec, denominations, accounts };
     });
+    this.save(updated);
     return this.getRecordByDate(date);
   }
 
   async closeDay(date: string): Promise<DailyRecord> {
-    this.records = this.records.map((rec) =>
-      rec.date === date ? { ...rec, isClosed: true, status: "done" } : rec
+    const updated = this.load().map((rec) =>
+      rec.date === date
+        ? { ...rec, isClosed: true, status: "done" as const }
+        : rec
     );
+    this.save(updated);
     return this.getRecordByDate(date);
   }
 
   async markVerified(date: string): Promise<DailyRecord> {
-    this.records = this.records.map((rec) =>
+    const updated = this.load().map((rec) =>
       rec.date === date
-        ? { ...rec, isVerified: true, status: "done", isClosed: true }
+        ? { ...rec, isVerified: true, status: "done" as const, isClosed: true }
         : rec
     );
+    this.save(updated);
     return this.getRecordByDate(date);
+  }
+
+  async reset(): Promise<DailyRecord[]> {
+    const fresh = buildInitialDailyRecords();
+    this.save(fresh);
+    return fresh;
   }
 }
 
