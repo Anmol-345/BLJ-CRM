@@ -31,10 +31,10 @@ export function Sidebar() {
         <div className="flex items-center justify-between gap-2">
           <Link href="/dashboard" className="flex items-center gap-3 min-w-0">
             <div
-              className="w-9 h-9 shrink-0 rounded-[12px] bg-gradient-to-br from-light-primary to-primary-30 flex items-center justify-center text-light-on-primary shadow-sm"
+              className="w-9 h-9 shrink-0 rounded-[8px] bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary"
               aria-hidden="true"
             >
-              <span className="text-[15px] font-bold">BLJ</span>
+              <span className="text-[15px] font-semibold">BLJ</span>
             </div>
             {!collapsed && (
               <div className="min-w-0">
@@ -51,7 +51,7 @@ export function Sidebar() {
             type="button"
             onClick={toggleSidebar}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="w-7 h-7 shrink-0 rounded-[8px] bg-light-surface dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer"
+            className="w-7 h-7 shrink-0 rounded-[6px] bg-light-surface dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer"
           >
             {collapsed ? (
               <ChevronRight className="w-4 h-4" />
@@ -79,7 +79,7 @@ export function Sidebar() {
                   aria-current={active ? "page" : undefined}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "flex items-center gap-3 px-3 py-2 rounded-[12px] text-[13px] font-semibold transition-colors duration-150",
+                    "flex items-center gap-3 px-3 py-2 rounded-[8px] text-[13px] font-semibold transition-colors duration-150",
                     collapsed && "justify-center px-0",
                     active
                       ? "bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary"
@@ -109,7 +109,7 @@ export function Sidebar() {
                   aria-current={active ? "page" : undefined}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "flex items-center gap-3 px-3 py-2 rounded-[12px] text-[13px] font-semibold transition-colors duration-150",
+                    "flex items-center gap-3 px-3 py-2 rounded-[8px] text-[13px] font-semibold transition-colors duration-150",
                     collapsed && "justify-center px-0",
                     active
                       ? "bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary"
@@ -146,7 +146,7 @@ export function Sidebar() {
           <Link
             href="/settings"
             aria-label="Account settings"
-            className="w-8 h-8 rounded-[8px] flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface dark:hover:bg-dark-surface-container transition-colors"
+            className="w-8 h-8 rounded-[6px] flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface dark:hover:bg-dark-surface-container transition-colors"
           >
             <SlidersHorizontal className="w-4 h-4" />
           </Link>

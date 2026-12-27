@@ -2,80 +2,178 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Geist design tokens (https://vercel.com/geist/colors).
+ * Neutral gray scale for surfaces, borders and text. Hue scales are used only
+ * where color carries meaning: status, data series and focus.
+ */
+:root {
+  --geist-background-100: #ffffff;
+  --geist-background-200: #fafafa;
+
+  --geist-success: #28a948; /* green-700 */
+  --geist-success-tint: #ecfdec; /* green-100 */
+  --geist-success-ink: #107d32; /* green-900 */
+
+  --geist-warning: #ffb200; /* amber-700 */
+  --geist-warning-tint: #fff6e1; /* amber-100 */
+  --geist-warning-ink: #a64f00; /* amber-900 */
+
+  --geist-danger: #fc0035; /* red-700 */
+  --geist-danger-tint: #ffeef0; /* red-100 */
+  --geist-danger-ink: #d60020; /* red-900 */
+
+  --geist-chart-1: #0070f7; /* blue-700 */
+  --geist-chart-2: #00a694; /* teal-700 */
+  --geist-chart-3: #9f00f4; /* purple-700 */
+  --geist-chart-4: #f22782; /* pink-700 */
+  --geist-chart-muted: #a8a8a8; /* gray-600 */
+
+  --geist-focus: #0070f7; /* blue-700 */
+  --geist-ring: rgba(0, 0, 0, 0.08); /* gray-alpha-400 */
+
+  --geist-shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --geist-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.04);
+  --geist-shadow-medium: 0px 2px 2px rgba(0, 0, 0, 0.04),
+    0px 8px 8px -8px rgba(0, 0, 0, 0.04);
+  --geist-shadow-menu: 0px 1px 1px rgba(0, 0, 0, 0.02),
+    0px 4px 8px -4px rgba(0, 0, 0, 0.04), 0px 16px 24px -8px rgba(0, 0, 0, 0.06);
+  --geist-shadow-modal: 0px 1px 1px rgba(0, 0, 0, 0.02),
+    0px 8px 16px -4px rgba(0, 0, 0, 0.04), 0px 24px 32px -8px rgba(0, 0, 0, 0.06);
+}
+
+.dark {
+  --geist-background-100: #0a0a0a;
+  --geist-background-200: #000000;
+
+  --geist-success: #00ab3e;
+  --geist-success-tint: #00250a;
+  --geist-success-ink: #00ca52;
+
+  --geist-warning: #ffb200;
+  --geist-warning-tint: #291800;
+  --geist-warning-ink: #ff9900;
+
+  --geist-danger: #f13242;
+  --geist-danger-tint: #330a11;
+  --geist-danger-ink: #ff5e63;
+
+  --geist-chart-1: #0071f6;
+  --geist-chart-2: #00a794;
+  --geist-chart-3: #9440d5;
+  --geist-chart-4: #f12b82;
+  --geist-chart-muted: #878787;
+
+  --geist-focus: #50a8ff; /* blue-900 */
+  --geist-ring: rgba(255, 255, 255, 0.14);
+
+  --geist-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.145);
+  --geist-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.16);
+  --geist-shadow-medium: 0px 2px 2px rgba(0, 0, 0, 0.16),
+    0px 8px 8px -8px rgba(0, 0, 0, 0.16);
+  --geist-shadow-menu: 0px 1px 1px rgba(0, 0, 0, 0.1),
+    0px 4px 8px -4px rgba(0, 0, 0, 0.2), 0px 16px 24px -8px rgba(0, 0, 0, 0.32);
+  --geist-shadow-modal: 0px 1px 1px rgba(0, 0, 0, 0.1),
+    0px 8px 16px -4px rgba(0, 0, 0, 0.2), 0px 24px 32px -8px rgba(0, 0, 0, 0.32);
+}
+
 @theme inline {
-  --color-primary-purple: #8975D5;
-  --color-secondary-lavender: #B8A8F0;
-  --color-primary-10: #1E0060;
-  --color-primary-30: #4B3693;
-  --color-primary-40: #634FAC;
-  --color-primary-90: #E7DEFF;
-  --color-primary-95: #F5EEFF;
+  /* Status: theme-aware, so tint/ink pairs adapt in dark mode automatically */
+  --color-success: var(--geist-success);
+  --color-success-tint: var(--geist-success-tint);
+  --color-success-ink: var(--geist-success-ink);
 
-  --color-success: #37B78A;
-  --color-success-tint: #E6F8F1;
-  --color-success-ink: #005139;
+  --color-warning: var(--geist-warning);
+  --color-warning-tint: var(--geist-warning-tint);
+  --color-warning-ink: var(--geist-warning-ink);
 
-  --color-warning: #F0A65B;
-  --color-warning-tint: #FFF3E6;
-  --color-warning-ink: #6A3B00;
+  --color-danger: var(--geist-danger);
+  --color-danger-tint: var(--geist-danger-tint);
+  --color-danger-ink: var(--geist-danger-ink);
 
-  --color-danger: #E87986;
-  --color-danger-tint: #FFECEF;
-  --color-danger-ink: #7F2736;
+  /* Data series */
+  --color-chart-1: var(--geist-chart-1);
+  --color-chart-2: var(--geist-chart-2);
+  --color-chart-3: var(--geist-chart-3);
+  --color-chart-4: var(--geist-chart-4);
+  --color-chart-muted: var(--geist-chart-muted);
 
-  --color-light-primary: #634FAC;
-  --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #F5EEFF;
-  --color-light-on-primary-container: #341C7B;
-  --color-light-surface: #F8F8FC;
-  --color-light-card-surface: #FFFFFF;
-  --color-light-surface-container: #F1EFF8;
-  --color-light-on-surface: #1C1A25;
-  --color-light-on-surface-variant: #605C69;
-  --color-light-border: #EEEAF5;
-  --color-light-outline: #938E9D;
+  /* Focus */
+  --color-focus: var(--geist-focus);
+  --color-ring: var(--geist-ring);
 
-  --color-dark-primary: #B8A8F0;
-  --color-dark-on-primary: #1E0060;
-  --color-dark-primary-container: #341C7B;
-  --color-dark-on-primary-container: #E7DEFF;
-  --color-dark-surface: #121118;
-  --color-dark-card-surface: #1A1824;
-  --color-dark-surface-container: #22202E;
-  --color-dark-on-surface: #F2EFFA;
-  --color-dark-on-surface-variant: #B4AFC4;
-  --color-dark-border: #2E2B3E;
-  --color-dark-outline: #797583;
+  /* Light mode (Geist light gray scale) */
+  --color-light-primary: #171717; /* gray-1000 */
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #f2f2f2; /* gray-100 */
+  --color-light-on-primary-container: #171717;
+  --color-light-surface: #fafafa; /* background-200 */
+  --color-light-card-surface: #ffffff; /* background-100 */
+  --color-light-surface-container: #f2f2f2; /* gray-100 */
+  --color-light-surface-hover: #ebebeb; /* gray-200 */
+  --color-light-on-surface: #171717; /* gray-1000 */
+  --color-light-on-surface-variant: #4d4d4d; /* gray-900 */
+  --color-light-border: #ebebeb; /* gray-400 */
+  --color-light-border-strong: #c9c9c9; /* gray-500 */
+  --color-light-outline: #8f8f8f; /* gray-700 */
 
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Dark mode (Geist dark gray scale) */
+  --color-dark-primary: #ededed; /* gray-1000 */
+  --color-dark-on-primary: #0a0a0a;
+  --color-dark-primary-container: #1f1f1f; /* gray-200 */
+  --color-dark-on-primary-container: #ededed;
+  --color-dark-surface: #000000; /* background-200 */
+  --color-dark-card-surface: #0a0a0a; /* background-100 */
+  --color-dark-surface-container: #1a1a1a; /* gray-100 */
+  --color-dark-surface-hover: #1f1f1f; /* gray-200 */
+  --color-dark-on-surface: #ededed; /* gray-1000 */
+  --color-dark-on-surface-variant: #a1a1a1; /* gray-900 */
+  --color-dark-border: #2e2e2e; /* gray-400 */
+  --color-dark-border-strong: #454545; /* gray-500 */
+  --color-dark-outline: #8f8f8f; /* gray-700 */
+
+  /* Geist materials */
+  --shadow-sm: var(--geist-shadow-small);
+  --shadow-md: var(--geist-shadow-medium);
+  --shadow-lg: var(--geist-shadow-menu);
+  --shadow-xl: var(--geist-shadow-modal);
+
+  --font-sans: var(--font-geist-sans), "Geist", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular,
+    Consolas, monospace;
 }
 
 @layer base {
   html,
   body {
-    background-color: #F8F8FC;
-    color: #1C1A25;
-    font-family: var(--font-inter), "Inter", sans-serif;
+    background-color: var(--geist-background-200);
+    color: #171717;
+    font-family: var(--font-sans);
     overflow-x: clip;
   }
 
   html.dark,
   html.dark body {
-    background-color: #121118;
-    color: #F2EFFA;
+    color: #ededed;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--geist-chart-1);
+    color: #ffffff;
   }
 }
 
+/* Geist material-base: hairline border plus a barely-there lift */
 .saas-shadow {
-  box-shadow: 0 4px 20px -4px rgba(137, 117, 213, 0.08);
-}
-
-.dark .saas-shadow {
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.35);
-}
-
-.cta-glow {
-  box-shadow: 0 8px 20px -4px rgba(99, 79, 172, 0.32);
+  box-shadow: var(--geist-shadow-small);
 }
 
 .tabular-nums {

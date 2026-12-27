@@ -26,7 +26,7 @@ export default function SettingsPage() {
   return (
     <>
       <section>
-        <h1 className="text-[22px] md:text-[28px] font-bold leading-7 md:leading-[34px]">
+        <h1 className="text-[22px] md:text-[28px] font-semibold leading-7 md:leading-[34px]">
           Settings
         </h1>
         <p className="text-[12px] md:text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
@@ -35,7 +35,7 @@ export default function SettingsPage() {
       </section>
 
       {resetDone && (
-        <div className="px-4 py-2.5 rounded-[14px] bg-success-tint text-success-ink text-[13px] font-semibold">
+        <div className="px-4 py-2.5 rounded-[8px] bg-success-tint text-success-ink text-[13px] font-semibold">
           Demo ledger, denominations, staff attendance, and UI preferences restored to defaults.
         </div>
       )}
@@ -52,7 +52,7 @@ export default function SettingsPage() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[12px] bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary text-[13px] font-semibold cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary text-[13px] font-semibold cursor-pointer shrink-0"
             >
               {themeMode === "dark" ? (
                 <>

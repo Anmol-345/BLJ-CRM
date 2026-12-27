@@ -60,15 +60,15 @@ export function MobileHeader() {
           type="button"
           onClick={() => setMobileDrawerOpen(true)}
           aria-label="Open navigation menu"
-          className="w-10 h-10 -ml-1 rounded-[12px] flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container cursor-pointer"
+          className="w-10 h-10 -ml-1 rounded-[8px] flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container cursor-pointer"
         >
           <Menu className="w-5 h-5" />
         </button>
         <div
-          className="w-8 h-8 shrink-0 rounded-[10px] bg-gradient-to-br from-light-primary to-primary-30 flex items-center justify-center text-light-on-primary shadow-sm"
+          className="w-8 h-8 shrink-0 rounded-[6px] bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary"
           aria-hidden="true"
         >
-          <span className="text-[12px] font-bold">BLJ</span>
+          <span className="text-[12px] font-semibold">BLJ</span>
         </div>
         <div className="min-w-0">
           <p className="text-[15px] font-semibold leading-5 text-light-on-surface dark:text-dark-on-surface truncate">
@@ -109,7 +109,7 @@ export function MobileHeader() {
         </button>
 
         {notifOpen && (
-          <div className="absolute right-0 top-12 w-72 bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[18px] p-3.5 shadow-xl z-40 flex flex-col gap-2">
+          <div className="absolute right-0 top-12 w-72 bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[12px] p-3.5 shadow-xl z-40 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <span className="text-[14px] font-semibold">Notifications</span>
               <span className="px-2 py-0.5 rounded-full bg-warning-tint text-warning-ink text-[11px] font-semibold">
@@ -123,20 +123,20 @@ export function MobileHeader() {
                   key={b.id}
                   href="/operations"
                   onClick={() => setNotifOpen(false)}
-                  className="p-2.5 rounded-[12px] bg-warning-tint text-warning-ink text-[12px]"
+                  className="p-2.5 rounded-[8px] bg-warning-tint text-warning-ink text-[12px]"
                 >
                   {b.generatedCount - b.uploadedCount} {b.brand} pending upload (
                   {formatINR(b.generatedAmount - b.uploadedAmount)})
                 </Link>
               ))}
-            <div className="p-2.5 rounded-[12px] bg-light-surface dark:bg-dark-surface-container text-[12px]">
+            <div className="p-2.5 rounded-[8px] bg-light-surface dark:bg-dark-surface-container text-[12px]">
               Paytm 63585267 settlement matched
             </div>
           </div>
         )}
 
         {profileOpen && (
-          <div className="absolute right-0 top-12 w-60 bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[18px] p-3.5 shadow-xl z-40 flex flex-col gap-2">
+          <div className="absolute right-0 top-12 w-60 bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[12px] p-3.5 shadow-xl z-40 flex flex-col gap-2">
             <div className="pb-2 border-b border-light-border dark:border-dark-border">
               <p className="text-[13px] font-semibold">Rajesh Kumar</p>
               <p className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -146,7 +146,7 @@ export function MobileHeader() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-full flex items-center justify-between px-2.5 py-2 rounded-[10px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-[13px] font-semibold cursor-pointer"
+              className="w-full flex items-center justify-between px-2.5 py-2 rounded-[6px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-[13px] font-semibold cursor-pointer"
             >
               <span>{themeMode === "dark" ? "Light Mode" : "Dark Mode"}</span>
               {themeMode === "dark" ? (
@@ -158,7 +158,7 @@ export function MobileHeader() {
             <Link
               href="/settings"
               onClick={() => setProfileOpen(false)}
-              className="flex items-center gap-2 px-2.5 py-2 rounded-[10px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-[13px] font-semibold"
+              className="flex items-center gap-2 px-2.5 py-2 rounded-[6px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-[13px] font-semibold"
             >
               <Settings className="w-4 h-4" />
               <span>Store Settings</span>
@@ -184,7 +184,7 @@ export function MobileNavDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-primary-10/40 flex md:hidden"
+      className="fixed inset-0 z-50 bg-black/40 dark:bg-black/60 flex md:hidden"
       onClick={() => setOpen(false)}
     >
       <aside
@@ -197,8 +197,8 @@ export function MobileNavDrawer() {
         <div className="flex flex-col gap-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-[12px] bg-gradient-to-br from-light-primary to-primary-30 flex items-center justify-center text-light-on-primary">
-                <span className="text-[15px] font-bold">BLJ</span>
+              <div className="w-9 h-9 rounded-[8px] bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+                <span className="text-[15px] font-semibold">BLJ</span>
               </div>
               <div>
                 <p className="text-[15px] font-semibold">BLJ Manager</p>
@@ -231,7 +231,7 @@ export function MobileNavDrawer() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "flex items-center gap-2.5 px-2.5 py-2 rounded-[12px] text-[13px] font-semibold",
+                      "flex items-center gap-2.5 px-2.5 py-2 rounded-[8px] text-[13px] font-semibold",
                       active
                         ? "bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary"
                         : "text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"
@@ -257,7 +257,7 @@ export function MobileNavDrawer() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "flex items-center gap-2.5 px-2.5 py-2 rounded-[12px] text-[13px] font-semibold",
+                      "flex items-center gap-2.5 px-2.5 py-2 rounded-[8px] text-[13px] font-semibold",
                       active
                         ? "bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary"
                         : "text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"

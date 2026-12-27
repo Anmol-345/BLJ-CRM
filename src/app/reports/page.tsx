@@ -42,7 +42,7 @@ export default function ReportsPage() {
     <>
       <section className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] md:text-[28px] font-bold leading-7 md:leading-[34px]">
+          <h1 className="text-[22px] md:text-[28px] font-semibold leading-7 md:leading-[34px]">
             Reports
           </h1>
           <p className="text-[12px] md:text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
@@ -56,27 +56,27 @@ export default function ReportsPage() {
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             MTD Recorded Sales (27 Days)
           </span>
-          <p className="text-[24px] font-bold tabular-nums mt-1">
+          <p className="text-[24px] font-semibold tabular-nums mt-1">
             {formatINR(monthTotalSales)}
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             MTD Ledger Expenses
           </span>
-          <p className="text-[24px] font-bold text-danger-ink dark:text-danger tabular-nums mt-1">
+          <p className="text-[24px] font-semibold text-danger-ink dark:text-danger tabular-nums mt-1">
             {formatINR(monthTotalExpenses)}
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Active Expense Categories
           </span>
-          <p className="text-[24px] font-bold text-light-primary dark:text-dark-primary tabular-nums mt-1">
+          <p className="text-[24px] font-semibold text-light-primary dark:text-dark-primary tabular-nums mt-1">
             {categoryBreakdown.length}
           </p>
         </Card>

@@ -90,19 +90,19 @@ export function DashboardView() {
     {
       name: "Paytm",
       amount: ds.basePaytm,
-      colorClass: "bg-light-primary",
+      colorClass: "bg-chart-1",
       pct: Math.round((ds.basePaytm / totalSales) * 100),
     },
     {
       name: "Razorpay",
       amount: ds.baseRazorpay,
-      colorClass: "bg-primary-purple",
+      colorClass: "bg-chart-3",
       pct: Math.round((ds.baseRazorpay / totalSales) * 100),
     },
     {
       name: "HDFC Bank",
       amount: ds.baseHdfc,
-      colorClass: "bg-secondary-lavender",
+      colorClass: "bg-chart-4",
       pct: Math.round((ds.baseHdfc / totalSales) * 100),
     },
   ];
@@ -129,7 +129,7 @@ export function DashboardView() {
       {/* Desktop Screen Header */}
       <section className="hidden md:flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-[28px] font-bold leading-[34px] tracking-[-0.5px] text-light-on-surface dark:text-dark-on-surface">
+          <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.5px] text-light-on-surface dark:text-dark-on-surface">
             Dashboard
           </h1>
           <p className="text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
@@ -139,7 +139,7 @@ export function DashboardView() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/daily-records"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[12px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border text-[13px] font-semibold text-light-on-surface dark:text-dark-on-surface hover:border-primary-purple transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border text-[13px] font-semibold text-light-on-surface dark:text-dark-on-surface hover:border-light-border-strong dark:hover:border-dark-border-strong transition-colors"
           >
             <Calendar className="w-4 h-4 text-light-primary dark:text-dark-primary" />
             <span className="tabular-nums">{formatDisplayDate(selectedDate)}</span>
@@ -164,7 +164,7 @@ export function DashboardView() {
       {/* Mobile Screen Header */}
       <section className="flex md:hidden items-center justify-between gap-2">
         <div className="min-w-0">
-          <h1 className="text-[22px] font-bold leading-7 tracking-[-0.4px] text-light-on-surface dark:text-dark-on-surface">
+          <h1 className="text-[22px] font-semibold leading-7 tracking-[-0.4px] text-light-on-surface dark:text-dark-on-surface">
             Good morning, Rajesh
           </h1>
           <p className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
@@ -253,7 +253,7 @@ export function DashboardView() {
                 Jockey {formatINR(ds.jockeyTotal)}
               </p>
             </div>
-            <div className="inline-flex items-center p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container">
+            <div className="inline-flex items-center p-1 rounded-[8px] bg-light-surface-container dark:bg-dark-surface-container border border-light-border dark:border-dark-border">
               {(["7d", "30d", "90d"] as AnalyticsRange[]).map((r) => {
                 const active = analyticsRange === r;
                 return (
@@ -262,9 +262,9 @@ export function DashboardView() {
                     type="button"
                     onClick={() => setAnalyticsRange(r)}
                     className={cn(
-                      "px-3 py-1 rounded-full text-[12px] font-semibold uppercase transition-all cursor-pointer",
+                      "px-3 py-1 rounded-[6px] text-[12px] font-medium uppercase transition-colors cursor-pointer",
                       active
-                        ? "bg-gradient-to-r from-light-primary to-primary-30 text-light-on-primary shadow-sm"
+                        ? "bg-light-card-surface dark:bg-dark-surface-hover text-light-on-surface dark:text-dark-on-surface shadow-sm"
                         : "text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
                     )}
                   >
@@ -277,18 +277,18 @@ export function DashboardView() {
 
           {/* Mobile Killer/Jockey comparison pills */}
           <div className="grid grid-cols-2 gap-2 md:hidden">
-            <div className="p-2.5 rounded-[12px] bg-light-surface dark:bg-dark-surface-container flex items-center justify-between gap-1">
+            <div className="p-2.5 rounded-[8px] bg-light-surface dark:bg-dark-surface-container flex items-center justify-between gap-1">
               <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold">
-                <span className="w-2 h-2 rounded-full bg-light-primary" />
+                <span className="w-2 h-2 rounded-full bg-chart-1" />
                 Killer
               </span>
               <span className="text-[13px] font-semibold tabular-nums">
                 {formatINR(ds.killerTotal)}
               </span>
             </div>
-            <div className="p-2.5 rounded-[12px] bg-light-surface dark:bg-dark-surface-container flex items-center justify-between gap-1">
+            <div className="p-2.5 rounded-[8px] bg-light-surface dark:bg-dark-surface-container flex items-center justify-between gap-1">
               <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold">
-                <span className="w-2 h-2 rounded-full bg-success" />
+                <span className="w-2 h-2 rounded-full bg-chart-2" />
                 Jockey
               </span>
               <span className="text-[13px] font-semibold tabular-nums">
@@ -300,15 +300,15 @@ export function DashboardView() {
           {/* Desktop legend */}
           <div className="hidden md:flex items-center gap-4 text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-light-primary" />
+              <span className="w-2.5 h-2.5 rounded-full bg-chart-1" />
               Killer Sales
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-success" />
+              <span className="w-2.5 h-2.5 rounded-full bg-chart-2" />
               Jockey Sales
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-secondary-lavender" />
+              <span className="w-2.5 h-2.5 rounded-full bg-chart-muted" />
               Previous Period ({formatINR(ds.previousSales)})
             </span>
           </div>
@@ -486,32 +486,32 @@ export function DashboardView() {
             <div className="hidden md:flex flex-col gap-2">
               <Link
                 href="/reconciliation"
-                className="flex items-center justify-between p-2.5 rounded-[12px] bg-success-tint text-success-ink hover:opacity-95 transition-opacity"
+                className="flex items-center justify-between p-2.5 rounded-[8px] bg-success-tint text-success-ink hover:opacity-95 transition-opacity"
               >
                 <span className="text-[13px] font-semibold">
                   Balanced records
                 </span>
-                <span className="text-[15px] font-bold tabular-nums">
+                <span className="text-[15px] font-semibold tabular-nums">
                   {recon.balancedCount}
                 </span>
               </Link>
               <Link
                 href="/reconciliation"
-                className="flex items-center justify-between p-2.5 rounded-[12px] bg-warning-tint text-warning-ink hover:opacity-95 transition-opacity"
+                className="flex items-center justify-between p-2.5 rounded-[8px] bg-warning-tint text-warning-ink hover:opacity-95 transition-opacity"
               >
                 <span className="text-[13px] font-semibold">
                   Pending verification
                 </span>
-                <span className="text-[15px] font-bold tabular-nums">
+                <span className="text-[15px] font-semibold tabular-nums">
                   {recon.pendingCount}
                 </span>
               </Link>
               <Link
                 href="/reconciliation"
-                className="flex items-center justify-between p-2.5 rounded-[12px] bg-danger-tint text-danger-ink hover:opacity-95 transition-opacity"
+                className="flex items-center justify-between p-2.5 rounded-[8px] bg-danger-tint text-danger-ink hover:opacity-95 transition-opacity"
               >
                 <span className="text-[13px] font-semibold">Discrepancies</span>
-                <span className="text-[15px] font-bold tabular-nums">
+                <span className="text-[15px] font-semibold tabular-nums">
                   {recon.discrepancyCount}
                 </span>
               </Link>
@@ -521,7 +521,7 @@ export function DashboardView() {
             <div className="grid md:hidden grid-cols-3 gap-2">
               <Link
                 href="/reconciliation"
-                className="p-2.5 rounded-[12px] bg-success-tint text-success-ink flex flex-col items-center"
+                className="p-2.5 rounded-[8px] bg-success-tint text-success-ink flex flex-col items-center"
               >
                 <span className="text-[18px] font-semibold tabular-nums">
                   {recon.balancedCount}
@@ -530,7 +530,7 @@ export function DashboardView() {
               </Link>
               <Link
                 href="/reconciliation"
-                className="p-2.5 rounded-[12px] bg-warning-tint text-warning-ink flex flex-col items-center"
+                className="p-2.5 rounded-[8px] bg-warning-tint text-warning-ink flex flex-col items-center"
               >
                 <span className="text-[18px] font-semibold tabular-nums">
                   {recon.pendingCount}
@@ -539,7 +539,7 @@ export function DashboardView() {
               </Link>
               <Link
                 href="/reconciliation"
-                className="p-2.5 rounded-[12px] bg-danger-tint text-danger-ink flex flex-col items-center"
+                className="p-2.5 rounded-[8px] bg-danger-tint text-danger-ink flex flex-col items-center"
               >
                 <span className="text-[18px] font-semibold tabular-nums">
                   {recon.discrepancyCount}

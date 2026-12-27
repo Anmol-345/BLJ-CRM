@@ -93,7 +93,7 @@ export function Header() {
             onChange={(e) => setGlobalSearch(e.target.value)}
             placeholder="Search records, bills, accounts..."
             aria-label="Global search"
-            className="w-full pl-9 pr-3 py-1.5 rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border text-[12px] text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary-purple focus:outline-none focus:ring-2 focus:ring-primary-90 dark:focus:ring-dark-primary-container"
+            className="w-full pl-9 pr-3 py-1.5 rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border text-[12px] text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-outline dark:focus:border-dark-outline focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </form>
 
@@ -106,7 +106,7 @@ export function Header() {
               setNotifOpen((o) => !o);
             }}
             aria-label="Notifications"
-            className="relative w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:border-primary-purple transition-colors cursor-pointer"
+            className="relative w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:border-light-border-strong dark:hover:border-dark-border-strong transition-colors cursor-pointer"
           >
             <Bell className="w-[18px] h-[18px]" />
             {(pendingManualBills.length > 0 ||
@@ -119,7 +119,7 @@ export function Header() {
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[16px] p-4 shadow-xl z-40 flex flex-col gap-2.5">
+            <div className="absolute right-0 mt-2 w-80 bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[12px] p-4 shadow-xl z-40 flex flex-col gap-2.5">
               <div className="flex items-center justify-between">
                 <p className="text-[14px] font-semibold">Notifications</p>
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
@@ -131,7 +131,7 @@ export function Header() {
                   key={b.id}
                   href="/operations"
                   onClick={() => setNotifOpen(false)}
-                  className="p-2.5 rounded-[12px] bg-warning-tint text-warning-ink text-[12px] hover:opacity-90 transition-opacity"
+                  className="p-2.5 rounded-[8px] bg-warning-tint text-warning-ink text-[12px] hover:opacity-90 transition-opacity"
                 >
                   {b.generatedCount - b.uploadedCount} {b.brand} pending upload (
                   {formatINR(b.generatedAmount - b.uploadedAmount)})
@@ -141,13 +141,13 @@ export function Header() {
                 <Link
                   href="/reconciliation"
                   onClick={() => setNotifOpen(false)}
-                  className="p-2.5 rounded-[12px] bg-danger-tint text-danger-ink text-[12px] hover:opacity-90 transition-opacity tabular-nums"
+                  className="p-2.5 rounded-[8px] bg-danger-tint text-danger-ink text-[12px] hover:opacity-90 transition-opacity tabular-nums"
                 >
                   Cash variance {formatSignedINR(recon.cashDifference, { showPlus: true })} on{" "}
                   {activeRecord.date}
                 </Link>
               )}
-              <div className="p-2.5 rounded-[12px] bg-light-surface dark:bg-dark-surface-container text-[12px] text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+              <div className="p-2.5 rounded-[8px] bg-light-surface dark:bg-dark-surface-container text-[12px] text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 <span>Paytm 63585267 settlement matched</span>
               </div>
@@ -162,7 +162,7 @@ export function Header() {
           aria-label={
             themeMode === "dark" ? "Switch to light mode" : "Switch to dark mode"
           }
-          className="w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:border-primary-purple transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:border-light-border-strong dark:hover:border-dark-border-strong transition-colors cursor-pointer"
         >
           {themeMode === "dark" ? (
             <Sun className="w-[18px] h-[18px]" />
@@ -186,7 +186,7 @@ export function Header() {
           </button>
 
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-60 bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[16px] p-3 shadow-xl z-40 flex flex-col gap-2">
+            <div className="absolute right-0 mt-2 w-60 bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[12px] p-3 shadow-xl z-40 flex flex-col gap-2">
               <div className="pb-2 border-b border-light-border dark:border-dark-border">
                 <p className="text-[13px] font-semibold">Rajesh Kumar</p>
                 <p className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -196,7 +196,7 @@ export function Header() {
               <Link
                 href="/settings"
                 onClick={() => setProfileOpen(false)}
-                className="flex items-center gap-2 px-2.5 py-2 rounded-[10px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-[13px] font-semibold"
+                className="flex items-center gap-2 px-2.5 py-2 rounded-[6px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-[13px] font-semibold"
               >
                 <Settings className="w-4 h-4" />
                 <span>Store Settings</span>

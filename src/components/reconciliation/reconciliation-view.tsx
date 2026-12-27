@@ -75,7 +75,7 @@ export function ReconciliationView() {
       {/* Header */}
       <section className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] md:text-[28px] font-bold leading-7 md:leading-[34px] tracking-[-0.4px] md:tracking-[-0.5px]">
+          <h1 className="text-[22px] md:text-[28px] font-semibold leading-7 md:leading-[34px] tracking-[-0.4px] md:tracking-[-0.5px]">
             Reconciliation
           </h1>
           <p className="text-[12px] md:text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5 tabular-nums">
@@ -100,37 +100,37 @@ export function ReconciliationView() {
 
       {/* 4 Summary Cards */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] md:text-[13px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Total Recorded Sales
           </span>
-          <p className="text-[18px] md:text-[28px] font-bold tabular-nums mt-1">
+          <p className="text-[18px] md:text-[28px] font-semibold tabular-nums mt-1">
             {formatINR(recon.totalRecordedSales)}
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] md:text-[13px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Total Expenses
           </span>
-          <p className="text-[18px] md:text-[28px] font-bold tabular-nums mt-1">
+          <p className="text-[18px] md:text-[28px] font-semibold tabular-nums mt-1">
             {formatINR(recon.totalDayExpenses)}
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] md:text-[13px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Expected Cash
           </span>
-          <p className="text-[18px] md:text-[28px] font-bold tabular-nums mt-1">
+          <p className="text-[18px] md:text-[28px] font-semibold tabular-nums mt-1">
             {formatINR(recon.expectedCash)}
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] md:text-[13px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Actual Cash
           </span>
           <p
             className={cn(
-              "text-[18px] md:text-[28px] font-bold tabular-nums mt-1",
+              "text-[18px] md:text-[28px] font-semibold tabular-nums mt-1",
               recon.cashDifference < 0
                 ? "text-danger-ink dark:text-danger"
                 : recon.cashDifference > 0
@@ -151,7 +151,7 @@ export function ReconciliationView() {
         <div className="flex items-center gap-3">
           <div
             className={cn(
-              "w-10 h-10 md:w-11 md:h-11 shrink-0 rounded-[12px] flex items-center justify-center",
+              "w-10 h-10 md:w-11 md:h-11 shrink-0 rounded-[8px] flex items-center justify-center",
               recon.overallStatus === "Balanced"
                 ? "bg-success-tint text-success-ink"
                 : "bg-warning-tint text-warning-ink"
@@ -619,7 +619,7 @@ function AccountReconRow({
   tone: BadgeTone;
 }) {
   return (
-    <div className="flex items-center justify-between gap-2 p-2.5 rounded-[12px] bg-light-surface dark:bg-dark-surface-container">
+    <div className="flex items-center justify-between gap-2 p-2.5 rounded-[8px] bg-light-surface dark:bg-dark-surface-container">
       <span className="text-[13px] font-semibold">{name}</span>
       <StatusBadge tone={tone}>{badge}</StatusBadge>
     </div>
@@ -640,7 +640,7 @@ function AccordionCard({
   children: React.ReactNode;
 }) {
   return (
-    <Card className="overflow-hidden rounded-[18px]">
+    <Card className="overflow-hidden rounded-[12px]">
       <button
         type="button"
         onClick={onToggle}

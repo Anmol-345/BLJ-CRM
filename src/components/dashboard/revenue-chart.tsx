@@ -13,13 +13,31 @@ import type { RevenueChartPoint } from "@/data/mock/dashboard-data";
 import { formatINR } from "@/lib/currency";
 import { useUiStore } from "@/stores/ui-store";
 
+// Geist palette (mirrors --geist-chart-* in globals.css). Recharts sets SVG
+// presentation attributes, which cannot resolve CSS variables.
+const GEIST_LIGHT = {
+  killer: "#0070f7", // blue-700
+  jockey: "#00a694", // teal-700
+  grid: "#ebebeb", // gray-400
+  tick: "#4d4d4d", // gray-900
+  cursor: "rgba(0, 0, 0, 0.05)", // gray-alpha-100
+};
+
+const GEIST_DARK = {
+  killer: "#0071f6",
+  jockey: "#00a794",
+  grid: "#2e2e2e",
+  tick: "#a1a1a1",
+  cursor: "rgba(255, 255, 255, 0.07)",
+};
+
 interface RevenueChartProps {
   points: RevenueChartPoint[];
 }
 
 export function RevenueChart({ points }: RevenueChartProps) {
   const themeMode = useUiStore((s) => s.themeMode);
-  const isDark = themeMode === "dark";
+  const c = themeMode === "dark" ? GEIST_DARK : GEIST_LIGHT;
 
   return (
     <div className="w-full h-44 md:h-56">
@@ -29,37 +47,28 @@ export function RevenueChart({ points }: RevenueChartProps) {
           margin={{ top: 8, right: 4, left: 4, bottom: 0 }}
           barGap={4}
         >
-          <defs>
-            <linearGradient id="killerBarGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8975D5" />
-              <stop offset="100%" stopColor="#634FAC" />
-            </linearGradient>
-          </defs>
           <CartesianGrid
             vertical={false}
-            stroke={isDark ? "#2E2B3E" : "#EEEAF5"}
+            stroke={c.grid}
             strokeDasharray="3 3"
           />
           <XAxis
             dataKey="label"
-            axisLine={{ stroke: isDark ? "#2E2B3E" : "#EEEAF5" }}
+            axisLine={{ stroke: c.grid }}
             tickLine={false}
             tick={{
-              fill: isDark ? "#B4AFC4" : "#605C69",
+              fill: c.tick,
               fontSize: 12,
             }}
           />
           <Tooltip
             cursor={{
-              fill: isDark
-                ? "rgba(184, 168, 240, 0.08)"
-                : "rgba(137, 117, 213, 0.08)",
-              radius: 8,
+              fill: c.cursor,
             }}
             content={({ active, payload, label }) => {
               if (!active || !payload || payload.length === 0) return null;
               return (
-                <div className="rounded-[12px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border px-3 py-2 shadow-lg text-[12px]">
+                <div className="rounded-[8px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border px-3 py-2 shadow-lg text-[12px]">
                   <p className="font-semibold text-light-on-surface dark:text-dark-on-surface mb-1">
                     {label}
                   </p>
@@ -83,15 +92,15 @@ export function RevenueChart({ points }: RevenueChartProps) {
           <Bar
             dataKey="killer"
             name="Killer Sales"
-            fill="url(#killerBarGrad)"
-            radius={[6, 6, 0, 0]}
+            fill={c.killer}
+            radius={0}
             maxBarSize={14}
           />
           <Bar
             dataKey="jockey"
             name="Jockey Sales"
-            fill="#37B78A"
-            radius={[6, 6, 0, 0]}
+            fill={c.jockey}
+            radius={0}
             maxBarSize={14}
           />
         </BarChart>

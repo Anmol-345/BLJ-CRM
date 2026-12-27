@@ -20,7 +20,7 @@ export function SearchInput({
       <input
         type="search"
         className={cn(
-          "w-full pl-9 pr-3 py-2 rounded-[12px] bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border text-[14px] text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary-purple focus:outline-none focus:ring-2 focus:ring-primary-90 dark:focus:ring-dark-primary-container transition-colors",
+          "w-full pl-9 pr-3 py-2 rounded-[8px] bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border text-[14px] text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-outline dark:focus:border-dark-outline focus:outline-none focus:ring-2 focus:ring-ring transition-colors",
           className
         )}
         {...props}

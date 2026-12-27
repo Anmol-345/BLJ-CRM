@@ -35,7 +35,7 @@ export function ModalDialog({
   return (
     <div
       className={cn(
-        "fixed inset-0 z-50 bg-primary-10/40 backdrop-blur-[1px] flex justify-center",
+        "fixed inset-0 z-50 bg-black/40 dark:bg-black/60 flex justify-center",
         mobileSheet ? "items-end md:items-center md:p-4" : "items-center p-4"
       )}
       onClick={onClose}
@@ -48,8 +48,8 @@ export function ModalDialog({
         className={cn(
           "w-full bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border shadow-xl flex flex-col gap-4 p-5 md:p-6 max-h-[90vh] overflow-y-auto",
           mobileSheet
-            ? "rounded-t-[22px] md:rounded-[20px]"
-            : "rounded-[20px]",
+            ? "rounded-t-[12px] md:rounded-[12px]"
+            : "rounded-[12px]",
           maxWidthClass
         )}
       >
