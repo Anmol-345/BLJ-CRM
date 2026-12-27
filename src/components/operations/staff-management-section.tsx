@@ -91,7 +91,7 @@ export function StaffManagementSection({
                     className={cn(
                       "px-3 py-1 rounded-full text-[12px] font-semibold transition-colors cursor-pointer",
                       active
-                        ? "bg-gradient-to-r from-light-primary to-primary-30 text-light-on-primary"
+                        ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
                         : "bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border text-light-on-surface-variant dark:text-dark-on-surface-variant"
                     )}
                   >
@@ -180,7 +180,7 @@ export function StaffManagementSection({
                 className={cn(
                   "px-2.5 py-1 rounded-full text-[12px] font-semibold cursor-pointer",
                   active
-                    ? "bg-gradient-to-r from-light-primary to-primary-30 text-light-on-primary"
+                    ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
                     : "bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border"
                 )}
               >
@@ -193,7 +193,7 @@ export function StaffManagementSection({
           {filteredStaff.map((member) => (
             <Card
               key={member.id}
-              className="p-3 rounded-[16px] flex items-center justify-between gap-2"
+              className="p-3 rounded-[12px] flex items-center justify-between gap-2"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 shrink-0 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center text-[12px] font-semibold">

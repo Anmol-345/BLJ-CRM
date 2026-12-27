@@ -26,7 +26,7 @@ export function OperationsView() {
       {/* Header */}
       <section className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] md:text-[28px] font-bold leading-7 md:leading-[34px] tracking-[-0.4px] md:tracking-[-0.5px]">
+          <h1 className="text-[22px] md:text-[28px] font-semibold leading-7 md:leading-[34px] tracking-[-0.4px] md:tracking-[-0.5px]">
             Operations
           </h1>
           <p className="text-[12px] md:text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
@@ -44,7 +44,7 @@ export function OperationsView() {
 
       {/* Store Operations Cards */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Store Opening Time
           </span>
@@ -52,7 +52,7 @@ export function OperationsView() {
             {storeInfo.openingTime}
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Closing Target
           </span>
@@ -60,7 +60,7 @@ export function OperationsView() {
             {storeInfo.closingTarget}
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
             POS Terminal Status
           </span>
@@ -68,7 +68,7 @@ export function OperationsView() {
             {storeInfo.onlineTerminals} / {storeInfo.totalTerminals} Online
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Drawer Seal ID
           </span>
@@ -143,7 +143,7 @@ export function OperationsView() {
                             <button
                               type="button"
                               onClick={() => markManualBillUploaded(b.id)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary text-[11px] font-semibold hover:opacity-90 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary text-[11px] font-semibold hover:opacity-90 cursor-pointer"
                             >
                               <Upload className="w-3 h-3" />
                               Verify
@@ -172,7 +172,7 @@ export function OperationsView() {
             return (
               <Card
                 key={b.id}
-                className="p-3.5 rounded-[18px] flex flex-col gap-1.5"
+                className="p-3.5 rounded-[12px] flex flex-col gap-1.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[15px] font-semibold">{b.brand}</span>

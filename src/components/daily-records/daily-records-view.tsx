@@ -110,7 +110,7 @@ export function DailyRecordsView() {
       {/* Desktop Header */}
       <section className="hidden md:flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-[28px] font-bold leading-[34px] tracking-[-0.5px]">
+          <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.5px]">
             Daily Records
           </h1>
           <p className="text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
@@ -125,7 +125,7 @@ export function DailyRecordsView() {
           >
             <option value="2026-12">December 2026</option>
           </Select>
-          <div className="inline-flex items-center gap-1 px-2 py-1 h-10 rounded-[12px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border">
+          <div className="inline-flex items-center gap-1 px-2 py-1 h-10 rounded-[8px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border">
             <button
               type="button"
               disabled={!canPrev}
@@ -158,25 +158,25 @@ export function DailyRecordsView() {
       {/* Mobile Header & Date Stepper */}
       <section className="flex md:hidden flex-col gap-2.5">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-[22px] font-bold leading-7 tracking-[-0.4px]">
+          <h1 className="text-[22px] font-semibold leading-7 tracking-[-0.4px]">
             Daily Records
           </h1>
           <button
             type="button"
             onClick={() => setMobileCalendarOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border text-[12px] font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border text-[12px] font-semibold cursor-pointer"
           >
             <CalendarIcon className="w-3.5 h-3.5 text-light-primary dark:text-dark-primary" />
             <span>Calendar</span>
           </button>
         </div>
-        <Card className="p-2 rounded-[18px] flex items-center justify-between">
+        <Card className="p-2 rounded-[12px] flex items-center justify-between">
           <button
             type="button"
             disabled={!canPrev}
             onClick={() => handleStep(-1)}
             aria-label="Previous day"
-            className="w-10 h-10 rounded-[12px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center disabled:opacity-40 cursor-pointer"
+            className="w-10 h-10 rounded-[8px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center disabled:opacity-40 cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -200,7 +200,7 @@ export function DailyRecordsView() {
             disabled={!canNext}
             onClick={() => handleStep(1)}
             aria-label="Next day"
-            className="w-10 h-10 rounded-[12px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center disabled:opacity-40 cursor-pointer"
+            className="w-10 h-10 rounded-[8px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center disabled:opacity-40 cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -208,7 +208,7 @@ export function DailyRecordsView() {
       </section>
 
       {closingFeedback && (
-        <div className="px-4 py-2.5 rounded-[14px] bg-success-tint text-success-ink text-[13px] font-semibold">
+        <div className="px-4 py-2.5 rounded-[8px] bg-success-tint text-success-ink text-[13px] font-semibold">
           {closingFeedback}
         </div>
       )}
@@ -274,11 +274,11 @@ export function DailyRecordsView() {
                     disabled={!dayRec}
                     onClick={() => dayRec && setSelectedDate(iso)}
                     className={cn(
-                      "py-1.5 rounded-[10px] flex flex-col items-center gap-0.5 transition-colors",
+                      "py-1.5 rounded-[6px] flex flex-col items-center gap-0.5 transition-colors",
                       !dayRec && "opacity-45 cursor-default",
                       dayRec && !isSelected && "hover:bg-light-surface-container dark:hover:bg-dark-surface-container cursor-pointer",
                       isSelected &&
-                        "bg-gradient-to-b from-light-primary to-primary-30 text-light-on-primary font-semibold shadow-sm cursor-pointer"
+                        "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-semibold shadow-sm cursor-pointer"
                     )}
                   >
                     <span className="text-[13px] tabular-nums">{day}</span>
@@ -319,19 +319,19 @@ export function DailyRecordsView() {
                 label="Jockey Manual Sales"
                 value={formatINR(record.jockeyManualSales)}
               />
-              <div className="p-3 rounded-[12px] bg-light-primary-container dark:bg-dark-primary-container">
+              <div className="p-3 rounded-[8px] bg-light-primary-container dark:bg-dark-primary-container">
                 <span className="text-[12px] text-light-on-primary-container dark:text-dark-on-primary-container">
                   Total Sales
                 </span>
-                <p className="text-[18px] font-bold text-light-primary dark:text-dark-primary tabular-nums mt-0.5">
+                <p className="text-[18px] font-semibold text-light-primary dark:text-dark-primary tabular-nums mt-0.5">
                   {formatINR(totalSales)}
                 </p>
               </div>
-              <div className="p-3 rounded-[12px] bg-danger-tint">
+              <div className="p-3 rounded-[8px] bg-danger-tint">
                 <span className="text-[12px] text-danger-ink">
                   Total Expenses
                 </span>
-                <p className="text-[18px] font-bold text-danger-ink tabular-nums mt-0.5">
+                <p className="text-[18px] font-semibold text-danger-ink tabular-nums mt-0.5">
                   {formatINR(totalDayExpenses)}
                 </p>
               </div>
@@ -351,7 +351,7 @@ export function DailyRecordsView() {
                   Adjust physical note &amp; coin counts
                 </p>
               </div>
-              <span className="text-[18px] font-bold text-light-primary dark:text-dark-primary tabular-nums">
+              <span className="text-[18px] font-semibold text-light-primary dark:text-dark-primary tabular-nums">
                 {formatINR(actualCash)}
               </span>
             </div>
@@ -417,7 +417,7 @@ export function DailyRecordsView() {
           </Card>
 
           {/* Closing Summary Card */}
-          <div className="rounded-[22px] p-5 bg-gradient-to-br from-light-primary to-primary-30 text-light-on-primary shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="rounded-[12px] p-5 bg-light-primary dark:bg-dark-surface-container text-light-on-primary dark:text-dark-on-surface border border-light-primary dark:border-dark-border flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="grid grid-cols-3 gap-4 flex-1">
               <div>
                 <span className="text-[12px] opacity-85 block">
@@ -448,7 +448,7 @@ export function DailyRecordsView() {
               type="button"
               disabled={record.isClosed}
               onClick={handleCloseDay}
-              className="px-4 py-2.5 rounded-[12px] bg-light-card-surface text-light-primary text-[13px] font-semibold shrink-0 hover:opacity-95 disabled:opacity-80 cursor-pointer"
+              className="h-10 px-4 rounded-[6px] bg-light-card-surface dark:bg-dark-primary text-light-primary dark:text-dark-on-primary text-[14px] font-medium shrink-0 hover:opacity-90 disabled:opacity-80 cursor-pointer"
             >
               {record.isClosed ? "Day Closed" : "Close Day"}
             </button>
@@ -465,12 +465,12 @@ export function DailyRecordsView() {
           {record.accounts.map((acc) => (
             <Card
               key={acc.id}
-              className="p-3.5 md:p-4 rounded-[18px] flex flex-col md:flex-row md:items-center justify-between gap-2"
+              className="p-3.5 md:p-4 rounded-[12px] flex flex-col md:flex-row md:items-center justify-between gap-2"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div
                   className={cn(
-                    "hidden md:flex w-10 h-10 shrink-0 rounded-[12px] items-center justify-center",
+                    "hidden md:flex w-10 h-10 shrink-0 rounded-[8px] items-center justify-center",
                     acc.channelGroup === "cash"
                       ? "bg-success-tint text-success-ink"
                       : "bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary"
@@ -488,7 +488,7 @@ export function DailyRecordsView() {
                 </div>
               </div>
               <div className="md:text-right">
-                <p className="text-[16px] md:text-[18px] font-bold tabular-nums">
+                <p className="text-[16px] md:text-[18px] font-semibold tabular-nums">
                   {formatINR(acc.closingBalance)}
                 </p>
                 <p className="md:hidden text-[11px] font-medium text-success-ink dark:text-success tabular-nums">
@@ -505,7 +505,7 @@ export function DailyRecordsView() {
 
 function OverviewTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="p-3 rounded-[12px] bg-light-surface dark:bg-dark-surface-container">
+    <div className="p-3 rounded-[8px] bg-light-surface dark:bg-dark-surface-container">
       <span className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant block">
         {label}
       </span>

@@ -8,7 +8,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "w-full rounded-[12px] bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border px-3 py-2 text-[14px] text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary-purple focus:outline-none focus:ring-2 focus:ring-primary-90 dark:focus:ring-dark-primary-container transition-colors",
+      "w-full rounded-[6px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong px-3 py-2 text-[14px] text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-outline dark:focus:border-dark-outline focus:outline-none focus:ring-[3px] focus:ring-ring transition-colors",
       className
     )}
     {...props}
@@ -23,7 +23,7 @@ export const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      "rounded-[12px] bg-light-surface dark:bg-dark-surface-container border border-light-border dark:border-dark-border px-3 py-2 text-[13px] font-semibold text-light-on-surface dark:text-dark-on-surface focus:border-primary-purple focus:outline-none focus:ring-2 focus:ring-primary-90 dark:focus:ring-dark-primary-container transition-colors",
+      "rounded-[6px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong px-3 py-2 text-[14px] font-medium text-light-on-surface dark:text-dark-on-surface focus:border-light-outline dark:focus:border-dark-outline focus:outline-none focus:ring-[3px] focus:ring-ring transition-colors",
       className
     )}
     {...props}

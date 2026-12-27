@@ -111,7 +111,7 @@ export function TransactionsView() {
       {/* Desktop Header */}
       <section className="hidden md:flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-[28px] font-bold leading-[34px] tracking-[-0.5px]">
+          <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.5px]">
             Transactions
           </h1>
           <p className="text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
@@ -133,7 +133,7 @@ export function TransactionsView() {
       {/* Mobile Header */}
       <section className="flex md:hidden items-center justify-between gap-2">
         <div>
-          <h1 className="text-[22px] font-bold leading-7 tracking-[-0.4px]">
+          <h1 className="text-[22px] font-semibold leading-7 tracking-[-0.4px]">
             Transactions
           </h1>
           <p className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -147,34 +147,34 @@ export function TransactionsView() {
       </section>
 
       {toast && (
-        <div className="px-4 py-2.5 rounded-[14px] bg-success-tint text-success-ink text-[13px] font-semibold">
+        <div className="px-4 py-2.5 rounded-[8px] bg-success-tint text-success-ink text-[13px] font-semibold">
           {toast}
         </div>
       )}
 
       {/* Summary Cards */}
       <section className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] md:text-[13px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Total Income
           </span>
-          <p className="text-[22px] md:text-[28px] font-bold text-success-ink dark:text-success tabular-nums mt-1">
+          <p className="text-[22px] md:text-[28px] font-semibold text-success-ink dark:text-success tabular-nums mt-1">
             {formatINR(totalIncome)}
           </p>
         </Card>
-        <Card className="p-4 rounded-[18px]">
+        <Card className="p-4 rounded-[12px]">
           <span className="text-[12px] md:text-[13px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Total Expenses
           </span>
-          <p className="text-[22px] md:text-[28px] font-bold text-danger-ink dark:text-danger tabular-nums mt-1">
+          <p className="text-[22px] md:text-[28px] font-semibold text-danger-ink dark:text-danger tabular-nums mt-1">
             {formatINR(totalExpenses)}
           </p>
         </Card>
-        <Card className="col-span-2 md:col-span-1 p-4 rounded-[18px]">
+        <Card className="col-span-2 md:col-span-1 p-4 rounded-[12px]">
           <span className="text-[12px] md:text-[13px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Net Balance
           </span>
-          <p className="text-[22px] md:text-[28px] font-bold text-light-primary dark:text-dark-primary tabular-nums mt-1">
+          <p className="text-[22px] md:text-[28px] font-semibold text-light-primary dark:text-dark-primary tabular-nums mt-1">
             {formatINR(netBalance)}
           </p>
         </Card>
@@ -252,7 +252,7 @@ export function TransactionsView() {
             type="button"
             onClick={() => setMobileFilterOpen(true)}
             aria-label="More filters"
-            className="w-10 h-10 shrink-0 rounded-[12px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border flex items-center justify-center text-light-primary dark:text-dark-primary cursor-pointer"
+            className="w-10 h-10 shrink-0 rounded-[8px] bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border flex items-center justify-center text-light-primary dark:text-dark-primary cursor-pointer"
           >
             <SlidersHorizontal className="w-4 h-4" />
           </button>
@@ -270,7 +270,7 @@ export function TransactionsView() {
                   className={cn(
                     "px-3 py-1 rounded-full text-[12px] font-semibold capitalize cursor-pointer",
                     active
-                      ? "bg-gradient-to-r from-light-primary to-primary-30 text-light-on-primary"
+                      ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
                       : "bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border text-light-on-surface-variant dark:text-dark-on-surface-variant"
                   )}
                 >
@@ -379,12 +379,12 @@ export function TransactionsView() {
                   key={t.id}
                   type="button"
                   onClick={() => setDetailEntry(t)}
-                  className="w-full text-left bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[18px] p-3.5 saas-shadow flex items-center justify-between gap-2.5 cursor-pointer"
+                  className="w-full text-left bg-light-card-surface dark:bg-dark-card-surface border border-light-border dark:border-dark-border rounded-[12px] p-3.5 saas-shadow flex items-center justify-between gap-2.5 cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={cn(
-                        "w-10 h-10 shrink-0 rounded-[12px] flex items-center justify-center",
+                        "w-10 h-10 shrink-0 rounded-[8px] flex items-center justify-center",
                         isInc
                           ? "bg-success-tint text-success-ink"
                           : "bg-danger-tint text-danger-ink"
