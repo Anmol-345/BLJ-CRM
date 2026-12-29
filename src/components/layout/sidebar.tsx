@@ -14,7 +14,12 @@ export function Sidebar() {
   const toggleSidebar = useUiStore((s) => s.toggleSidebar);
 
   const isRouteActive = (matchPrefix: string) => {
-    if (matchPrefix === "/dashboard" && pathname === "/") return true;
+    if (
+      matchPrefix === "/admin/dashboard" &&
+      (pathname === "/" || pathname === "/admin")
+    ) {
+      return true;
+    }
     return pathname.startsWith(matchPrefix);
   };
 
@@ -29,7 +34,7 @@ export function Sidebar() {
       <div className="flex flex-col gap-6">
         {/* Brand */}
         <div className="flex items-center justify-between gap-2">
-          <Link href="/dashboard" className="flex items-center gap-3 min-w-0">
+          <Link href="/admin/dashboard" className="flex items-center gap-3 min-w-0">
             <div
               className="w-9 h-9 shrink-0 rounded-[8px] bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary"
               aria-hidden="true"
@@ -42,7 +47,7 @@ export function Sidebar() {
                   BLJ Manager
                 </p>
                 <p className="text-[12px] leading-4 text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
-                  Retail Suite
+                  Admin Control
                 </p>
               </div>
             )}

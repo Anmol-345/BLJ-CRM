@@ -10,14 +10,19 @@ export function BottomNavigation() {
   const pathname = usePathname();
 
   const isRouteActive = (matchPrefix: string) => {
-    if (matchPrefix === "/dashboard" && pathname === "/") return true;
+    if (
+      matchPrefix === "/admin/dashboard" &&
+      (pathname === "/" || pathname === "/admin")
+    ) {
+      return true;
+    }
     return pathname.startsWith(matchPrefix);
   };
 
   return (
     <nav
       aria-label="Bottom navigation"
-      className="grid md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-card-surface dark:bg-dark-card-surface border-t border-light-border dark:border-dark-border px-1.5 pt-1.5 pb-2 grid-cols-5 gap-1"
+      className="grid md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-card-surface dark:bg-dark-card-surface border-t border-light-border dark:border-dark-border px-1.5 pt-1.5 pb-2 grid-cols-4 gap-1"
     >
       {MAIN_NAV_ITEMS.map((item) => {
         const Icon = item.icon;

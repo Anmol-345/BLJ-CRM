@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Menu, Moon, Settings, Sun, X } from "lucide-react";
+import { Bell, Menu, Moon, RotateCcw, Settings, Sun, X } from "lucide-react";
 import {
   MAIN_NAV_ITEMS,
   MANAGEMENT_NAV_ITEMS,
@@ -11,7 +11,10 @@ import {
 } from "./nav-config";
 import { useUiStore } from "@/stores/ui-store";
 import { useBusinessStore } from "@/stores/transaction-store";
+import { useAdminStore } from "@/stores/admin-store";
 import { calculateReconciliationSummary } from "@/lib/calculations/financial";
+import { detectLeakageExceptions } from "@/lib/calculations/leakage-detector";
+import { enumerateDatesInRange } from "@/lib/calculations/admin-cash";
 import { formatINR } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 
@@ -24,9 +27,25 @@ export function MobileHeader() {
   const setMobileDrawerOpen = useUiStore((s) => s.setMobileDrawerOpen);
   const selectedDate = useUiStore((s) => s.selectedDate);
 
+  const isAdminRoute = pathname === "/" || pathname.startsWith("/admin");
+
   const dailyRecords = useBusinessStore((s) => s.dailyRecords);
   const transactions = useBusinessStore((s) => s.transactions);
   const manualBills = useBusinessStore((s) => s.manualBills);
+
+  const adminStores = useAdminStore((s) => s.stores);
+  const adminDaily = useAdminStore((s) => s.dailyRecords);
+  const adminDigital = useAdminStore((s) => s.digitalCollections);
+  const adminClaims = useAdminStore((s) => s.cashDepositClaims);
+  const adminLines = useAdminStore((s) => s.bankLines);
+  const adminMatches = useAdminStore((s) => s.matches);
+  const adminThresholds = useAdminStore((s) => s.leakageThresholds);
+  const adminCashConfig = useAdminStore((s) => s.cashConfig);
+  const adminDateFrom = useAdminStore((s) => s.dateFrom);
+  const adminDateTo = useAdminStore((s) => s.dateTo);
+  const adminRefDate = useAdminStore((s) => s.referenceDate);
+  const adminOverrides = useAdminStore((s) => s.exceptionStatusOverrides);
+  const resetAdminData = useAdminStore((s) => s.resetAdminData);
 
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -52,6 +71,45 @@ export function MobileHeader() {
     manualBills,
     dailyRecords
   );
+
+  const openAdminExceptions = React.useMemo(() => {
+    if (!isAdminRoute) return [];
+    const expectedDates = enumerateDatesInRange(adminDateFrom, adminDateTo);
+    return detectLeakageExceptions({
+      stores: adminStores,
+      dailyRecords: adminDaily.filter(
+        (r) => r.businessDate >= adminDateFrom && r.businessDate <= adminDateTo
+      ),
+      digitalCollections: adminDigital.filter(
+        (c) => c.collectionDate >= adminDateFrom && c.collectionDate <= adminDateTo
+      ),
+      cashDepositClaims: adminClaims.filter(
+        (c) => c.depositDate >= adminDateFrom && c.depositDate <= adminDateTo
+      ),
+      bankLines: adminLines,
+      matches: adminMatches,
+      thresholds: adminThresholds,
+      cashConfig: adminCashConfig,
+      expectedDates,
+      referenceDate: adminRefDate,
+    })
+      .map((e) => ({ ...e, status: adminOverrides[e.id] ?? e.status }))
+      .filter((e) => e.status === "open");
+  }, [
+    isAdminRoute,
+    adminStores,
+    adminDaily,
+    adminDigital,
+    adminClaims,
+    adminLines,
+    adminMatches,
+    adminThresholds,
+    adminCashConfig,
+    adminDateFrom,
+    adminDateTo,
+    adminRefDate,
+    adminOverrides,
+  ]);
 
   return (
     <header className="flex md:hidden sticky top-0 z-30 bg-light-card-surface dark:bg-dark-card-surface border-b border-light-border dark:border-dark-border px-4 py-2 items-center justify-between gap-2">
@@ -113,25 +171,43 @@ export function MobileHeader() {
             <div className="flex items-center justify-between">
               <span className="text-[14px] font-semibold">Notifications</span>
               <span className="px-2 py-0.5 rounded-full bg-warning-tint text-warning-ink text-[11px] font-semibold">
-                {recon.pendingCount} Pending
+                {isAdminRoute
+                  ? `${openAdminExceptions.length} Open`
+                  : `${recon.pendingCount} Pending`}
               </span>
             </div>
-            {manualBills
-              .filter((b) => b.generatedCount > b.uploadedCount)
-              .map((b) => (
+            {isAdminRoute ? (
+              openAdminExceptions.slice(0, 3).map((exc) => (
                 <Link
-                  key={b.id}
-                  href="/operations"
+                  key={exc.id}
+                  href="/admin/dashboard"
                   onClick={() => setNotifOpen(false)}
                   className="p-2.5 rounded-[8px] bg-warning-tint text-warning-ink text-[12px]"
                 >
-                  {b.generatedCount - b.uploadedCount} {b.brand} pending upload (
-                  {formatINR(b.generatedAmount - b.uploadedAmount)})
+                  <p className="font-semibold">{exc.title}</p>
+                  <p className="text-[11px] opacity-90">{exc.date}</p>
                 </Link>
-              ))}
-            <div className="p-2.5 rounded-[8px] bg-light-surface dark:bg-dark-surface-container text-[12px]">
-              Paytm 63585267 settlement matched
-            </div>
+              ))
+            ) : (
+              <>
+                {manualBills
+                  .filter((b) => b.generatedCount > b.uploadedCount)
+                  .map((b) => (
+                    <Link
+                      key={b.id}
+                      href="/operations"
+                      onClick={() => setNotifOpen(false)}
+                      className="p-2.5 rounded-[8px] bg-warning-tint text-warning-ink text-[12px]"
+                    >
+                      {b.generatedCount - b.uploadedCount} {b.brand} pending upload (
+                      {formatINR(b.generatedAmount - b.uploadedAmount)})
+                    </Link>
+                  ))}
+                <div className="p-2.5 rounded-[8px] bg-light-surface dark:bg-dark-surface-container text-[12px]">
+                  Paytm 63585267 settlement matched
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -140,7 +216,9 @@ export function MobileHeader() {
             <div className="pb-2 border-b border-light-border dark:border-dark-border">
               <p className="text-[13px] font-semibold">Rajesh Kumar</p>
               <p className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Store Manager • BLJ Retail
+                {isAdminRoute
+                  ? "Admin Controller • 26 Stores"
+                  : "Store Manager • BLJ Retail"}
               </p>
             </div>
             <button
@@ -155,6 +233,19 @@ export function MobileHeader() {
                 <Moon className="w-4 h-4" />
               )}
             </button>
+            {isAdminRoute ? (
+              <button
+                type="button"
+                onClick={() => {
+                  resetAdminData();
+                  setProfileOpen(false);
+                }}
+                className="w-full flex items-center gap-2 px-2.5 py-2 rounded-[6px] hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-[13px] font-semibold text-left cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Reset Admin Demo Data</span>
+              </button>
+            ) : null}
             <Link
               href="/settings"
               onClick={() => setProfileOpen(false)}
@@ -178,7 +269,12 @@ export function MobileNavDrawer() {
   if (!open) return null;
 
   const isRouteActive = (matchPrefix: string) => {
-    if (matchPrefix === "/dashboard" && pathname === "/") return true;
+    if (
+      matchPrefix === "/admin/dashboard" &&
+      (pathname === "/" || pathname === "/admin")
+    ) {
+      return true;
+    }
     return pathname.startsWith(matchPrefix);
   };
 
@@ -203,7 +299,7 @@ export function MobileNavDrawer() {
               <div>
                 <p className="text-[15px] font-semibold">BLJ Manager</p>
                 <p className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Retail Web Suite
+                  Admin Control
                 </p>
               </div>
             </div>

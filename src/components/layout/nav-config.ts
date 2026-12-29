@@ -1,12 +1,11 @@
 import {
+  FileSpreadsheet,
+  Landmark,
   LayoutDashboard,
-  Calendar,
-  ReceiptText,
-  ClipboardCheck,
+  QrCode,
+  Settings,
   Store,
   Users,
-  BarChart3,
-  Settings,
   type LucideIcon,
 } from "lucide-react";
 
@@ -22,52 +21,45 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   {
     label: "Dashboard",
     mobileLabel: "Dashboard",
-    href: "/dashboard",
-    matchPrefix: "/dashboard",
+    href: "/admin/dashboard",
+    matchPrefix: "/admin/dashboard",
     icon: LayoutDashboard,
   },
   {
-    label: "Daily Records",
-    mobileLabel: "Records",
-    href: "/daily-records",
-    matchPrefix: "/daily-records",
-    icon: Calendar,
+    label: "Digital Payment Reco",
+    mobileLabel: "Digital",
+    href: "/admin/digital-payment-reco",
+    matchPrefix: "/admin/digital-payment-reco",
+    icon: QrCode,
   },
   {
-    label: "Transactions",
-    mobileLabel: "Ledger",
-    href: "/transactions",
-    matchPrefix: "/transactions",
-    icon: ReceiptText,
+    label: "Cash Dep Reco",
+    mobileLabel: "Cash Dep",
+    href: "/admin/cash-deposit-reco",
+    matchPrefix: "/admin/cash-deposit-reco",
+    icon: Landmark,
   },
   {
-    label: "Reconciliation",
-    mobileLabel: "Reconcile",
-    href: "/reconciliation",
-    matchPrefix: "/reconciliation",
-    icon: ClipboardCheck,
-  },
-  {
-    label: "Operations",
-    mobileLabel: "Ops",
-    href: "/operations",
-    matchPrefix: "/operations",
-    icon: Store,
+    label: "Data Export in Busy Format",
+    mobileLabel: "Busy Export",
+    href: "/admin/busy-export",
+    matchPrefix: "/admin/busy-export",
+    icon: FileSpreadsheet,
   },
 ];
 
 export const MANAGEMENT_NAV_ITEMS: NavItem[] = [
   {
+    label: "Store Register",
+    href: "/daily-records",
+    matchPrefix: "/daily-records",
+    icon: Store,
+  },
+  {
     label: "Staff",
     href: "/staff",
     matchPrefix: "/staff",
     icon: Users,
-  },
-  {
-    label: "Reports",
-    href: "/reports",
-    matchPrefix: "/reports",
-    icon: BarChart3,
   },
   {
     label: "Settings",
@@ -78,13 +70,16 @@ export const MANAGEMENT_NAV_ITEMS: NavItem[] = [
 ];
 
 export function resolvePageTitle(pathname: string): string {
-  if (pathname === "/" || pathname.startsWith("/dashboard")) return "Dashboard";
-  if (pathname.startsWith("/daily-records")) return "Daily Records";
+  if (pathname === "/" || pathname === "/admin") return "Dashboard";
+  const all = [...MAIN_NAV_ITEMS, ...MANAGEMENT_NAV_ITEMS];
+  const exact = all.find(
+    (item) => pathname === item.href || pathname.startsWith(item.matchPrefix)
+  );
+  if (exact) return exact.label;
+  if (pathname.startsWith("/dashboard")) return "Store Overview";
   if (pathname.startsWith("/transactions")) return "Transactions";
-  if (pathname.startsWith("/reconciliation")) return "Reconciliation";
-  if (pathname.startsWith("/operations")) return "Operations";
-  if (pathname.startsWith("/staff")) return "Staff";
+  if (pathname.startsWith("/reconciliation")) return "Store Reconciliation";
+  if (pathname.startsWith("/operations")) return "Store Operations";
   if (pathname.startsWith("/reports")) return "Reports";
-  if (pathname.startsWith("/settings")) return "Settings";
   return "Dashboard";
 }
